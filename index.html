@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Khata</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+<header>
+    <h1>📒 My Khata</h1>
+    <p>Smart Digital Account Book</p>
+</header>
+
+<section id="login">
+    <h2>Welcome to My Khata</h2>
+    <input id="phone" placeholder="+91 Mobile Number">
+    <div id="recaptcha-container"></div>
+    <button onclick="sendOTP()">Send OTP</button>
+
+    <input id="otp" placeholder="Enter 6 digit OTP">
+    <button onclick="verifyOTP()">Verify & Login</button>
+</section>
+
+<section id="dashboard" style="display:none">
+
+    <h2>Dashboard</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Total Udhaar</h3>
+            <h2 id="totalDue">₹0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Jama</h3>
+            <h2 id="totalPaid">₹0</h2>
+        </div>
+    </div>
+
+    <h3>Add Customer</h3>
+
+    <input id="customerName" placeholder="Customer Name">
+    <input id="customerPhone" placeholder="Mobile Number">
+    <button onclick="addCustomer()">Add Customer</button>
+
+    <h3>Customers</h3>
+    <div id="customerList"></div>
+
+    <button class="logout" onclick="logout()">Logout</button>
+
+</section>
+
+<section id="transaction" style="display:none">
+    <h2 id="selectedCustomer"></h2>
+
+    <h3>Current Balance</h3>
+    <h2 id="balance">₹0</h2>
+
+    <input type="number" id="amount" placeholder="Enter Amount">
+
+    <button onclick="addEntry('udhaar')">Give Udhaar</button>
+    <button onclick="addEntry('jama')">Receive Jama</button>
+
+    <h3>Transaction History</h3>
+    <div id="history"></div>
+
+    <button onclick="backDashboard()">Back</button>
+</section>
+
+</div>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
